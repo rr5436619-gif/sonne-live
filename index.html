@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonne Live – سونه لايف</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8ef,#1b120b);--card:light-dark(#fff,#2a1c12);--ink:light-dark(#2a1300,#fbeee0);--mute:light-dark(#7a5a40,#c2a68c);--sun:#ff6a00;--sun2:#ffb400;--teal:#00a39a;--red:#e8112d;--line:light-dark(#f0dcc6,#3d2a1c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;font-weight:600}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+a{color:var(--sun)}
+.app{max-width:620px;margin:0 auto;min-height:100vh;padding-bottom:90px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:21px;text-decoration:none;color:var(--ink)}
+.logo svg{width:32px;height:32px}
+.who{font-size:14px;color:var(--mute);text-align:end}
+main{padding:16px}
+h1{font-size:30px;line-height:1.1;margin:4px 0 12px}
+h2{font-size:19px;margin:18px 0 8px}
+.view{display:none}.view.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.show{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;display:block}
+.cover{position:relative;aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(150deg,var(--sun),var(--sun2));color:#fff;font-size:40px;font-weight:800}
+.badge{position:absolute;top:8px;inset-inline-start:8px;color:#fff;font-size:12px;font-weight:800;padding:2px 10px;border-radius:8px;background:var(--red)}
+.badge.s{background:#3a2717}
+.show .m{padding:10px 12px}.show .m b{display:block;line-height:1.3}.show .m span{font-size:13px;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+label{display:block;font-weight:600;font-size:15px;margin:12px 0 4px}
+input[type=text],input[type=email],input[type=number],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:46px;padding:8px 12px;font-size:16px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.check input{width:22px;height:22px;margin-top:3px;accent-color:var(--sun);flex:none}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.primary{background:var(--sun);color:#fff;width:100%;margin-top:14px;font-size:17px}
+.ghost{background:var(--bg);border:1px solid var(--line)}
+.small{min-height:38px;font-size:14px;padding:0 12px}
+.msg{font-size:14px;min-height:20px;margin-top:8px}
+.msg.err{color:var(--red)}.msg.ok{color:var(--teal)}
+.empty{text-align:center;color:var(--mute);padding:24px 8px}
+.item{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.item:last-child{border:0}
+.item .t{flex:1 1 180px}.item .t b{display:block;line-height:1.3}.item .t span{font-size:13px;color:var(--mute)}
+.amt{font-weight:800;white-space:nowrap}
+.tag{font-size:12px;padding:2px 8px;border-radius:6px;font-weight:700;white-space:nowrap;background:light-dark(#e3f6f4,#0f3532);color:var(--teal)}
+.tag.w{background:light-dark(#fff1e0,#3a2510);color:var(--sun)}
+/* room */
+.video{position:relative;aspect-ratio:16/9;background:#120a05;border-radius:18px;overflow:hidden;display:grid;place-items:center;color:#e0c7b0}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lot{background:#1f140c;color:#fff;border-radius:18px;padding:14px 16px;margin-top:12px}
+.lothead{display:flex;gap:12px;align-items:center}
+.ring{width:64px;height:64px;flex:none;position:relative}
+.ring svg{width:64px;height:64px;transform:rotate(-90deg)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:20px}
+.lname{font-weight:700;line-height:1.25}
+.sd{display:inline-block;font-size:12px;background:var(--red);padding:0 8px;border-radius:6px;margin-inline-start:6px}
+.price{font-size:30px;font-weight:800;line-height:1.1;white-space:nowrap}
+.lead{font-size:13px;color:#e0c7b0}
+.bids{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.b1{background:var(--sun);color:#fff}.b2{background:var(--sun2);color:#2a1300}
+.custom{display:flex;gap:8px;margin-top:8px}
+.custom input{flex:1;background:#2c1d12;border:1px solid #4a3222;color:#fff;border-radius:12px;min-height:44px;padding:0 12px}
+.custom button{background:#3a2717;color:#fff}
+.fine{font-size:12px;color:#c9ad93;margin-top:8px}.fine a{color:var(--sun2)}
+.safety{font-size:13px;color:#e0c7b0;margin-top:8px;border-top:1px solid #3a2717;padding-top:8px}
+.chat{height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.chat p{margin:0}.chat p b{color:var(--sun)}.chat p.bid b{color:var(--teal)}
+.say{display:flex;gap:8px;margin-top:8px}.say input{flex:1}
+.say button{background:var(--ink);color:var(--bg)}
+nav.tabs{position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:1px solid var(--line);z-index:9;display:flex;justify-content:center}
+nav.tabs div{display:grid;grid-template-columns:repeat(var(--n,3),1fr);width:100%;max-width:620px}
+nav.tabs a{min-height:62px;display:grid;place-items:center;font-size:13px;color:var(--mute);text-decoration:none;font-weight:600;padding:6px 0}
+nav.tabs a svg{width:24px;height:24px}
+nav.tabs a.on{color:var(--sun)}
+footer{text-align:center;font-size:13px;color:var(--mute);padding:8px 16px 24px}
+footer a{color:var(--mute);margin:0 6px}
+.setup{background:light-dark(#fff1e0,#33210f);border:1px solid light-dark(#ffd2a1,#5a3a1a);border-radius:14px;padding:14px;margin:16px}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <a class="logo" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="#ff6a00"/><g stroke="#ffb400" stroke-width="3" stroke-linecap="round"><path d="M20 2v5M20 33v5M2 20h5M33 20h5M7 7l3.5 3.5M29.5 29.5 33 33M7 33l3.5-3.5M29.5 10.5 33 7"/></g><path d="M16 15l9 5-9 5z" fill="#fff"/></svg>سونه لايف</a>
+  <div class="who" id="who"></div>
+</header>
+<div class="setup" id="setup" hidden><b>التطبيق غير مربوط بعد.</b> افتح الملف config.js وضع فيه رابط Supabase والمفتاح، كما في الدليل.</div>
+
+<main>
+<section class="view" id="v-home">
+  <h1>مزادات مباشرة</h1>
+  <div class="grid" id="shows"></div>
+</section>
+
+<section class="view" id="v-show">
+  <a href="#home" style="font-size:14px">→ رجوع</a>
+  <h1 id="sTitle" style="font-size:24px;margin-top:6px"></h1>
+  <div class="video" id="video">لم يبدأ البث بعد</div>
+  <div class="lot" id="lotBox">
+    <div id="noLot" class="lead">لا يوجد منتج في المزاد الآن. انتظر قليلاً…</div>
+    <div id="lotOn" hidden>
+      <div class="lothead">
+        <div class="ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="#3a2717" stroke-width="6"/><circle id="arc" cx="32" cy="32" r="28" fill="none" stroke="#ffb400" stroke-width="6" stroke-linecap="round" stroke-dasharray="175.9"/></svg><span id="sec">0</span></div>
+        <div style="flex:1"><div class="lname"><span id="lName"></span><span class="sd" id="lSd" hidden>موت مفاجئ</span></div>
+        <div class="price" id="lPrice"></div><div class="lead" id="lLead"></div></div>
+      </div>
+      <div class="bids"><button class="b1" id="bidA"></button><button class="b2" id="bidB"></button></div>
+      <div class="custom"><input type="number" id="bidC" min="1" step="1" placeholder="مبلغ آخر €" aria-label="مبلغ المزايدة"><button id="bidCBtn">مزايدة ملزِمة</button></div>
+      <div class="msg err" id="bidMsg" role="alert" style="color:#ff8a8a"></div>
+      <div class="fine">كل مزايدة ملزِمة بالشراء إذا فزت. السعر شامل ضريبة القيمة المضافة، ويُضاف الشحن <span id="ship"></span>. بالمزايدة توافق على <a href="agb.html">الشروط وحق الإرجاع</a>.</div>
+      <div class="safety" id="lSafety"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <h2 style="margin-top:0">الدردشة</h2>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <form class="say" id="say"><input type="text" id="msgIn" maxlength="200" placeholder="اكتب رسالة…" aria-label="رسالة"><button>إرسال</button></form>
+  </div>
+</section>
+
+<section class="view" id="v-orders">
+  <h1>طلباتي</h1>
+  <div class="card" id="orders"></div>
+  <p style="font-size:13px;color:var(--mute)">بعد الدفع نشحن الطلب خلال يومي عمل. لك حق الإرجاع خلال 14 يوماً من الاستلام.</p>
+</section>
+
+<section class="view" id="v-login">
+  <h1>الدخول</h1>
+  <form class="card" id="loginF">
+    <p style="margin-top:0">لا كلمة مرور. نرسل لك رابط دخول على بريدك الإلكتروني.</p>
+    <label for="lEmail">البريد الإلكتروني</label><input type="email" id="lEmail" required autocomplete="email">
+    <label for="lName2">اسمك في المزاد (أول مرة فقط)</label><input type="text" id="lName2" maxlength="30" placeholder="مثال: سامر">
+    <label class="check" style="margin-top:14px"><input type="checkbox" id="lOk" required> قرأت <a href="datenschutz.html">سياسة الخصوصية</a> و<a href="agb.html">الشروط</a></label>
+    <button class="primary">أرسل رابط الدخول</button>
+    <div class="msg" id="loginMsg" role="status"></div>
+  </form>
+</section>
+
+<section class="view" id="v-admin">
+  <h1>لوحة البائع</h1>
+  <form class="card" id="showF">
+    <h2 style="margin-top:0">بث جديد</h2>
+    <label for="shTitle">عنوان البث</label><input type="text" id="shTitle" required minlength="3" maxlength="80">
+    <div class="row2">
+      <div><label for="shCat">الفئة</label><select id="shCat"><option value="toys">ألعاب</option><option value="home">أدوات منزلية</option><option value="cards">بطاقات</option><option value="fashion">أزياء</option><option value="other">أخرى</option></select></div>
+      <div><label for="shYt">رابط YouTube Live</label><input type="text" id="shYt" placeholder="https://youtube.com/live/…"></div>
+    </div>
+    <button class="primary">أنشئ البث</button><div class="msg" id="showMsg"></div>
+  </form>
+  <div id="adminShows"></div>
+  <div class="card"><h2 style="margin-top:0">كل الطلبات</h2><div id="adminOrders"></div>
+  <p style="font-size:13px;color:var(--mute)">عنوان الشحن لكل طلب تجده في Stripe عند الدفع.</p></div>
+</section>
+</main>
+<footer><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB &amp; Widerruf</a></footer>
+</div>
+
+<nav class="tabs" aria-label="التنقل"><div id="tabs"></div></nav>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+const C=window.SONNE_CONFIG||{};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>Number(n).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const CAT={toys:'ألعاب',home:'أدوات منزلية',cards:'بطاقات',fashion:'أزياء',other:'أخرى'};
+const ERR={not_logged_in:'سجّل الدخول أولاً.',seller_cannot_bid:'البائع لا يجوز له أن يزايد على منتجاته.',auction_closed:'انتهى المزاد.',already_leading:'أنت صاحب أعلى مزايدة الآن.',bid_too_low:'المبلغ أقل من المطلوب.',bid_too_high:'المبلغ كبير جداً، زايد بخطوات أصغر.',bad_amount:'المبلغ غير صحيح.',too_fast:'انتظر قليلاً قبل الرسالة التالية.',another_lot_active:'يوجد منتج آخر في المزاد الآن.',not_admin:'هذه الخاصية للبائع فقط.',lot_not_queued:'هذا المنتج بدأ أو انتهى.'};
+const errText=e=>{const m=(e&&e.message)||String(e);for(const k in ERR)if(m.includes(k))return ERR[k];return 'حدث خطأ: '+m;};
+$('#ship').textContent=eur(C.SHIPPING_EUR||0);
+
+const configured=C.SUPABASE_URL&&!C.SUPABASE_URL.includes('YOUR-PROJECT')&&window.supabase;
+if(!configured){$('#setup').hidden=false;}
+const sb=configured?window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY):null;
+let user=null,profile=null,room=null,ticker=null,closing=false;
+
+function tabs(){
+ const t=[['home','مباشر','<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor"/>'],
+  user?['orders','طلباتي','<path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/>']:['login','دخول','<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>']];
+ if(profile&&profile.is_admin)t.push(['admin','البائع','<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>']);
+ const cur=(location.hash.slice(1)||'home').split('-')[0];
+ $('#tabs').style.setProperty('--n',t.length);
+ $('#tabs').innerHTML=t.map(x=>`<a href="#${x[0]}" class="${cur===x[0]?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${x[2]}</svg>${x[1]}</a>`).join('');
+ $('#who').innerHTML=user?`${esc(profile?profile.display_name:user.email)}<br><a href="#" id="out">خروج</a>`:'';
+}
+
+async function loadUser(){
+ if(!sb)return;
+ const {data:{session}}=await sb.auth.getSession();user=session?session.user:null;profile=null;
+ if(user){const {data}=await sb.from('profiles').select('display_name,is_admin').eq('id',user.id).maybeSingle();profile=data;}
+ tabs();
+}
+
+function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));}
+async function route(){
+ leaveRoom();
+ const h=location.hash.slice(1)||'home';tabs();window.scrollTo(0,0);
+ if(h.startsWith('show-')){show('show');return enterRoom(+h.slice(5));}
+ if(h==='orders'){if(!user)return location.hash='login';show('orders');return loadOrders();}
+ if(h==='admin'){if(!profile||!profile.is_admin)return location.hash='home';show('admin');return loadAdmin();}
+ if(h==='login'){if(user)return location.hash='home';return show('login');}
+ show('home');loadShows();
+}
+
+async function loadShows(){
+ if(!sb){$('#shows').innerHTML='<p class="empty" style="grid-column:1/-1">اربط التطبيق بـ Supabase أولاً.</p>';return;}
+ const {data,error}=await sb.from('shows').select('*').neq('status','ended').order('status').order('created_at',{ascending:false});
+ if(error){$('#shows').innerHTML=`<p class="empty">${esc(errText(error))}</p>`;return;}
+ $('#shows').innerHTML=data.length?data.map(s=>`<a class="show" href="#show-${+s.id}"><div class="cover">${esc(s.title.trim()[0])}<span class="badge ${s.status==='live'?'':'s'}">${s.status==='live'?'مباشر':'قريباً'}</span></div><div class="m"><b>${esc(s.title)}</b><span>${esc(CAT[s.category]||'')} · ${esc(C.SHOP_NAME||'')}</span></div></a>`).join(''):'<p class="empty" style="grid-column:1/-1">لا يوجد بث الآن. تابعنا على فيسبوك لتعرف موعد البث القادم.</p>';
+}
+
+/* ---------- Live room ---------- */
+function say(name,text,cls){const c=$('#chat');const p=document.createElement('p');if(cls)p.className=cls;const b=document.createElement('b');b.textContent=name+': ';p.append(b,document.createTextNode(text));c.append(p);while(c.children.length>80)c.firstChild.remove();c.scrollTop=c.scrollHeight;}
+async function enterRoom(id){
+ if(!sb)return;
+ const {data:s}=await sb.from('shows').select('*').eq('id',id).maybeSingle();
+ if(!s){$('#sTitle').textContent='البث غير موجود';return;}
+ room={id,show:s,lot:null};
+ $('#sTitle').textContent=s.title;
+ const v=$('#video');v.innerHTML='';
+ if(s.youtube_id&&s.status==='live'){const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(s.youtube_id)+'?autoplay=1&mute=1&playsinline=1';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title='البث المباشر';v.append(f);}
+ else v.textContent=s.status==='ended'?'انتهى هذا البث':'لم يبدأ البث بعد';
+ $('#chat').innerHTML='';
+ const {data:msgs}=await sb.from('messages').select('user_name,body').eq('show_id',id).order('created_at',{ascending:false}).limit(30);
+ (msgs||[]).reverse().forEach(m=>say(m.user_name,m.body));
+ await loadLot();
+ room.ch=sb.channel('show-'+id)
+  .on('postgres_changes',{event:'*',schema:'public',table:'lots',filter:'show_id=eq.'+id},()=>loadLot())
+  .on('postgres_changes',{event:'INSERT',schema:'public',table:'bids'},p=>{if(room&&room.lot&&p.new.lot_id===room.lot.id)say(p.new.user_name,'زايد '+eur(p.new.amount),'bid');})
+  .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'show_id=eq.'+id},p=>say(p.new.user_name,p.new.body))
+  .subscribe();
+ ticker=setInterval(tick,250);
+}
+function leaveRoom(){clearInterval(ticker);ticker=null;if(room&&room.ch)sb.removeChannel(room.ch);room=null;}
+async function loadLot(){
+ if(!room)return;
+ const {data}=await sb.from('lots').select('*').eq('show_id',room.id).eq('status','active').maybeSingle();
+ const prev=room.lot;room.lot=data;closing=false;
+ if(prev&&(!data||data.id!==prev.id)){
+  const {data:f}=await sb.from('lots').select('name,status,current_price,leader_name').eq('id',prev.id).maybeSingle();
+  if(f&&f.status==='sold')say('سونه لايف','🎉 '+f.leader_name+' فاز بـ '+f.name+' بسعر '+eur(f.current_price),'bid');
+  if(f&&f.status==='unsold')say('سونه لايف','لم يزايد أحد على '+f.name);
+ }
+ $('#noLot').hidden=!!data;$('#lotOn').hidden=!data;
+ if(!data)return;
+ $('#lName').textContent=data.name;$('#lSd').hidden=!data.sudden_death;
+ $('#lPrice').textContent=eur(data.current_price);
+ $('#lLead').textContent=data.leader?('أعلى مزايد: '+data.leader_name+(user&&data.leader===user.id?' (أنت)':'')):'سعر البداية – لا مزايدات بعد';
+ const next=data.leader?Number(data.current_price)+1:Number(data.start_price);
+ $('#bidA').textContent='مزايدة ملزِمة '+eur(next);$('#bidA').dataset.v=next;
+ $('#bidB').textContent='مزايدة ملزِمة '+eur(next+4);$('#bidB').dataset.v=next+4;
+ const sf=$('#lSafety');sf.textContent='';
+ const add=(k,v)=>{if(!v)return;const d=document.createElement('div');const b=document.createElement('b');b.textContent=k+': ';d.append(b,document.createTextNode(v));sf.append(d);};
+ add('Hersteller',data.manufacturer);add('Sicherheitshinweise',data.safety_warning);if(data.ce_confirmed)add('CE','✓');
+}
+function tick(){
+ const l=room&&room.lot;if(!l)return;
+ const left=Math.max(0,(new Date(l.ends_at)-Date.now())/1000);
+ $('#sec').textContent=Math.ceil(left);
+ $('#arc').style.strokeDashoffset=175.9*(1-Math.min(1,left/l.duration_sec));
+ const off=left<=0;['#bidA','#bidB','#bidCBtn'].forEach(s=>$(s).disabled=off);
+ if(off&&!closing){closing=true;sb.rpc('close_lot',{p_lot:l.id}).then(()=>setTimeout(loadLot,800));}
+}
+async function bid(v){
+ const m=$('#bidMsg');m.textContent='';
+ if(!user){location.hash='login';return;}
+ if(!room||!room.lot)return;
+ const amt=Math.round(Number(v)*100)/100;if(!(amt>=1)){m.textContent=ERR.bad_amount;return;}
+ const {error}=await sb.rpc('place_bid',{p_lot:room.lot.id,p_amount:amt});
+ if(error)m.textContent=errText(error);else $('#bidC').value='';
+}
+$('#bidA').addEventListener('click',e=>bid(e.currentTarget.dataset.v));
+$('#bidB').addEventListener('click',e=>bid(e.currentTarget.dataset.v));
+$('#bidCBtn').addEventListener('click',()=>bid($('#bidC').value));
+$('#say').addEventListener('submit',async e=>{
+ e.preventDefault();if(!user){location.hash='login';return;}
+ const v=$('#msgIn').value.trim();if(!v||!room)return;
+ const {error}=await sb.rpc('send_message',{p_show:room.id,p_body:v});
+ if(error)say('سونه لايف',errText(error));else $('#msgIn').value='';
+});
+
+/* ---------- Orders ---------- */
+const ST={awaiting_payment:['بانتظار الدفع','w'],paid:['مدفوع – يُجهَّز للشحن',''],shipped:['تم الشحن',''],cancelled:['ملغى','w']};
+async function loadOrders(){
+ const {data,error}=await sb.from('orders').select('*').eq('user_id',user.id).order('created_at',{ascending:false});
+ if(error){$('#orders').innerHTML=`<p class="empty">${esc(errText(error))}</p>`;return;}
+ $('#orders').innerHTML=data.length?data.map(o=>`<div class="item"><div class="t"><b>${esc(o.item_name)}</b><span class="tag ${ST[o.status][1]}">${ST[o.status][0]}</span></div><div class="amt">${eur(o.amount)}</div>${o.status==='awaiting_payment'?`<button class="primary small" style="width:auto;margin:0" data-pay="${+o.id}">ادفع الآن (+ شحن ${eur(C.SHIPPING_EUR||0)})</button>`:''}</div>`).join(''):'<p class="empty">لا توجد طلبات بعد.</p>';
+}
+$('#orders').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-pay]');if(!b)return;b.disabled=true;b.textContent='جارٍ فتح صفحة الدفع…';
+ const {data,error}=await sb.functions.invoke('checkout',{body:{order_id:+b.dataset.pay}});
+ if(error||!data||!data.url){b.disabled=false;b.textContent='حاول مرة أخرى';return;}
+ location.href=data.url;
+});
+
+/* ---------- Login ---------- */
+$('#loginF').addEventListener('submit',async e=>{
+ e.preventDefault();const m=$('#loginMsg');m.className='msg';
+ if(!sb){m.textContent='التطبيق غير مربوط بعد.';return;}
+ const {error}=await sb.auth.signInWithOtp({email:$('#lEmail').value.trim(),options:{emailRedirectTo:location.origin+location.pathname,data:{name:$('#lName2').value.trim()}}});
+ if(error){m.className='msg err';m.textContent=errText(error);}
+ else{m.className='msg ok';m.textContent='أرسلنا لك رابط الدخول. افتح بريدك واضغط على الرابط.';}
+});
+document.addEventListener('click',async e=>{if(e.target.id==='out'){e.preventDefault();await sb.auth.signOut();}});
+
+/* ---------- Admin ---------- */
+const ytId=u=>{u=(u||'').trim();if(!u)return null;const m=u.match(/(?:v=|youtu\.be\/|\/live\/|\/embed\/)([A-Za-z0-9_-]{6,20})/);return m?m[1]:(/^[A-Za-z0-9_-]{6,20}$/.test(u)?u:undefined);};
+$('#showF').addEventListener('submit',async e=>{
+ e.preventDefault();const m=$('#showMsg');m.className='msg err';
+ const id=ytId($('#shYt').value);if(id===undefined){m.textContent='رابط YouTube غير صحيح.';return;}
+ const {error}=await sb.from('shows').insert({title:$('#shTitle').value.trim(),category:$('#shCat').value,youtube_id:id});
+ if(error){m.textContent=errText(error);return;}
+ m.className='msg ok';m.textContent='تم إنشاء البث.';e.target.reset();loadAdmin();
+});
+async function loadAdmin(){
+ const [{data:shows},{data:lots},{data:ords}]=await Promise.all([
+  sb.from('shows').select('*').neq('status','ended').order('created_at',{ascending:false}),
+  sb.from('lots').select('*').order('position').order('id'),
+  sb.from('orders').select('*').order('created_at',{ascending:false}).limit(50)]);
+ $('#adminShows').innerHTML=(shows||[]).map(s=>{
+  const ls=(lots||[]).filter(l=>l.show_id===s.id);
+  return `<div class="card" data-show="${+s.id}"><h2 style="margin-top:0">${esc(s.title)}</h2>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">${s.status!=='live'?`<button class="ghost small" data-st="live">ابدأ البث (مباشر)</button>`:''}<button class="ghost small" data-st="ended">أنهِ البث</button><a class="ghost small" style="display:inline-grid;place-items:center;border-radius:12px;padding:0 12px;text-decoration:none;color:inherit" href="#show-${+s.id}">افتح الغرفة</a></div>
+  ${ls.map(l=>`<div class="item"><div class="t"><b>${esc(l.name)}</b><span>من ${eur(l.start_price)} · ${+l.duration_sec} ث${l.sudden_death?' · موت مفاجئ':''}</span></div><span class="tag ${l.status==='queued'?'w':''}">${{queued:'بالانتظار',active:'في المزاد',sold:'مباع '+eur(l.current_price||0),unsold:'لم يُبع'}[l.status]}</span>${l.status==='queued'?`<button class="primary small" style="width:auto;margin:0" data-start="${+l.id}">ابدأ المزاد</button>`:''}</div>`).join('')||'<p class="empty">لا منتجات بعد.</p>'}
+  <form class="lotF"><h2>أضف منتجاً</h2>
+   <label>اسم المنتج</label><input type="text" name="pname" required minlength="2" maxlength="80">
+   <div class="row2"><div><label>سعر البداية (€)</label><input type="number" name="price" min="1" step="1" value="1" required></div>
+   <div><label>المدة</label><select name="dur"><option value="15">15 ثانية</option><option value="30" selected>30 ثانية</option><option value="60">60 ثانية</option></select></div></div>
+   <label class="check"><input type="checkbox" name="sd"> موت مفاجئ (لا يتمدد الوقت)</label>
+   <label>الشركة المصنّعة وعنوانها (GPSR)</label><input type="text" name="man" required minlength="8" placeholder="Firma, Straße, PLZ Ort, Land">
+   <label>تحذيرات السلامة بالألمانية</label><textarea name="warn" maxlength="500"></textarea>
+   <label class="check"><input type="checkbox" name="ce"> يحمل علامة CE وعندي إعلان المطابقة${s.category==='toys'?' (إلزامي للألعاب)':''}</label>
+   <button class="primary">أضف إلى البث</button><div class="msg err"></div></form></div>`;
+ }).join('')||'<p class="empty">أنشئ بثاً جديداً من الأعلى.</p>';
+ $('#adminOrders').innerHTML=(ords||[]).length?ords.map(o=>`<div class="item"><div class="t"><b>${esc(o.item_name)}</b><span>#${+o.id} · ${new Date(o.created_at).toLocaleString('de-DE')}</span></div><span class="tag ${ST[o.status][1]}">${ST[o.status][0]}</span><div class="amt">${eur(o.amount)}</div>${o.status==='paid'?`<button class="ghost small" data-ship="${+o.id}">تم الشحن</button>`:''}</div>`).join(''):'<p class="empty">لا طلبات بعد.</p>';
+}
+$('#adminShows').addEventListener('submit',async e=>{
+ const f=e.target.closest('.lotF');if(!f)return;e.preventDefault();
+ const card=f.closest('[data-show]'),sid=+card.dataset.show,msg=f.querySelector('.msg');
+ const {data:s}=await sb.from('shows').select('category').eq('id',sid).single();
+ if(s.category==='toys'&&!f.ce.checked){msg.textContent='لا يجوز بيع لعبة جديدة بدون علامة CE.';return;}
+ const {error}=await sb.from('lots').insert({show_id:sid,name:f.pname.value.trim(),start_price:Math.round(+f.price.value),duration_sec:+f.dur.value,sudden_death:f.sd.checked,manufacturer:f.man.value.trim(),safety_warning:f.warn.value.trim()||null,ce_confirmed:f.ce.checked,position:Date.now()%100000000});
+ if(error){msg.textContent=errText(error);return;}loadAdmin();
+});
+$('#adminShows').addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const sid=+b.closest('[data-show]').dataset.show;let r;
+ if(b.dataset.st)r=await sb.from('shows').update({status:b.dataset.st}).eq('id',sid);
+ else if(b.dataset.start)r=await sb.rpc('start_lot',{p_lot:+b.dataset.start});
+ else return;
+ if(r.error)alertBox(b,errText(r.error));else loadAdmin();
+});
+$('#adminOrders').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-ship]');if(!b)return;
+ const {error}=await sb.from('orders').update({status:'shipped'}).eq('id',+b.dataset.ship);
+ if(error)alertBox(b,errText(error));else loadAdmin();
+});
+function alertBox(el,t){const d=document.createElement('div');d.className='msg err';d.textContent=t;el.after(d);setTimeout(()=>d.remove(),4000);}
+
+window.addEventListener('hashchange',route);
+if(sb)sb.auth.onAuthStateChange(async ev=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT'){await loadUser();if(ev==='SIGNED_IN'&&location.hash==='#login')location.hash='home';else route();}});
+loadUser().then(route);
+}
+</script>
+</body>
+</html>

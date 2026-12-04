@@ -142,12 +142,25 @@ footer a{color:var(--mute);margin:0 6px}
 <section class="view" id="v-login">
   <h1>الدخول</h1>
   <form class="card" id="loginF">
-    <p style="margin-top:0">لا كلمة مرور. نرسل لك رابط دخول على بريدك الإلكتروني.</p>
+    <p style="margin-top:0">لا كلمة مرور. نرسل لك رمزاً من 6 أرقام على بريدك الإلكتروني.</p>
     <label for="lEmail">البريد الإلكتروني</label><input type="email" id="lEmail" required autocomplete="email">
     <label for="lName2">اسمك في المزاد (أول مرة فقط)</label><input type="text" id="lName2" maxlength="30" placeholder="مثال: سامر">
     <label class="check" style="margin-top:14px"><input type="checkbox" id="lOk" required> قرأت <a href="datenschutz.html">سياسة الخصوصية</a> و<a href="agb.html">الشروط</a></label>
-    <button class="primary">أرسل رابط الدخول</button>
+    <button class="primary">أرسل الرمز</button>
     <div class="msg" id="loginMsg" role="status"></div>
+    <p style="font-size:13px;margin:12px 0 0"><a href="#" id="pwToggle">الدخول بكلمة مرور</a></p>
+  </form>
+  <form class="card" id="codeF" hidden>
+    <label for="lCode">الرمز من البريد الإلكتروني</label>
+    <input type="text" id="lCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required placeholder="123456">
+    <button class="primary">دخول</button>
+    <div class="msg" id="codeMsg" role="status"></div>
+  </form>
+  <form class="card" id="pwF" hidden>
+    <label for="pEmail">البريد الإلكتروني</label><input type="email" id="pEmail" required autocomplete="email">
+    <label for="pPass">كلمة المرور</label><input type="password" id="pPass" required autocomplete="current-password" style="width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:46px;padding:8px 12px;font-size:16px">
+    <button class="primary">دخول</button>
+    <div class="msg" id="pwMsg" role="status"></div>
   </form>
 </section>
 
@@ -315,7 +328,18 @@ $('#loginF').addEventListener('submit',async e=>{
  if(!sb){m.textContent='التطبيق غير مربوط بعد.';return;}
  const {error}=await sb.auth.signInWithOtp({email:$('#lEmail').value.trim(),options:{emailRedirectTo:location.origin+location.pathname,data:{name:$('#lName2').value.trim()}}});
  if(error){m.className='msg err';m.textContent=errText(error);}
- else{m.className='msg ok';m.textContent='أرسلنا لك رابط الدخول. افتح بريدك واضغط على الرابط.';}
+ else{m.className='msg ok';m.textContent='أرسلنا لك رمزاً على بريدك. اكتبه في الأسفل.';$('#codeF').hidden=false;$('#lCode').focus();}
+});
+$('#codeF').addEventListener('submit',async e=>{
+ e.preventDefault();const m=$('#codeMsg');m.className='msg';
+ const {error}=await sb.auth.verifyOtp({email:$('#lEmail').value.trim(),token:$('#lCode').value.trim(),type:'email'});
+ if(error){m.className='msg err';m.textContent='الرمز غير صحيح أو انتهت صلاحيته.';}
+});
+$('#pwToggle').addEventListener('click',e=>{e.preventDefault();$('#pwF').hidden=!$('#pwF').hidden;});
+$('#pwF').addEventListener('submit',async e=>{
+ e.preventDefault();const m=$('#pwMsg');m.className='msg';
+ const {error}=await sb.auth.signInWithPassword({email:$('#pEmail').value.trim(),password:$('#pPass').value});
+ if(error){m.className='msg err';m.textContent='البريد أو كلمة المرور غير صحيحة.';}
 });
 document.addEventListener('click',async e=>{if(e.target.id==='out'){e.preventDefault();await sb.auth.signOut();}});
 $('#delAcc').addEventListener('click',async e=>{

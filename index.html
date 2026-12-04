@@ -131,6 +131,12 @@ footer a{color:var(--mute);margin:0 6px}
   <h1>طلباتي</h1>
   <div class="card" id="orders"></div>
   <p style="font-size:13px;color:var(--mute)">بعد الدفع نشحن الطلب خلال يومي عمل. لك حق الإرجاع خلال 14 يوماً من الاستلام.</p>
+  <div class="card">
+    <h2 style="margin-top:0">حسابي</h2>
+    <p style="font-size:14px;color:var(--mute);margin:0">حذف الحساب نهائي: يُحذف اسمك ورسائلك وبيانات دخولك. الطلبات المدفوعة نحتفظ بها بدون اسمك لأن القانون يلزمنا بحفظ الفواتير.</p>
+    <button class="ghost" id="delAcc" style="margin-top:12px;color:var(--red);border-color:var(--red);width:100%">حذف الحساب نهائياً</button>
+    <div class="msg err" id="delMsg" role="alert"></div>
+  </div>
 </section>
 
 <section class="view" id="v-login">
@@ -312,6 +318,15 @@ $('#loginF').addEventListener('submit',async e=>{
  else{m.className='msg ok';m.textContent='أرسلنا لك رابط الدخول. افتح بريدك واضغط على الرابط.';}
 });
 document.addEventListener('click',async e=>{if(e.target.id==='out'){e.preventDefault();await sb.auth.signOut();}});
+$('#delAcc').addEventListener('click',async e=>{
+ const b=e.currentTarget,m=$('#delMsg');m.textContent='';
+ if(!user)return;
+ if(!confirm('هل تريد حذف حسابك نهائياً؟ لا يمكن التراجع عن ذلك.'))return;
+ b.disabled=true;
+ const {error}=await sb.rpc('delete_my_account');
+ if(error){b.disabled=false;m.textContent=errText(error);return;}
+ await sb.auth.signOut();location.hash='home';
+});
 
 /* ---------- Admin ---------- */
 const ytId=u=>{u=(u||'').trim();if(!u)return null;const m=u.match(/(?:v=|youtu\.be\/|\/live\/|\/embed\/)([A-Za-z0-9_-]{6,20})/);return m?m[1]:(/^[A-Za-z0-9_-]{6,20}$/.test(u)?u:undefined);};

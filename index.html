@@ -191,6 +191,8 @@ footer a{color:var(--mute);margin:0 6px}
 {
 const C=window.SONNE_CONFIG||{};
 const $=s=>document.querySelector(s);
+// External pages (Stripe payment, YouTube) open in the system browser inside the iPhone app, and normally on the web.
+const openExt=u=>{const B=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Browser;if(B)B.open({url:u});else location.href=u;};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=n=>Number(n).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
 const CAT={toys:'ألعاب',home:'أدوات منزلية',cards:'بطاقات',fashion:'أزياء',other:'أخرى'};
@@ -247,7 +249,7 @@ async function enterRoom(id){
  room={id,show:s,lot:null};
  $('#sTitle').textContent=s.title;
  const v=$('#video');v.innerHTML='';
- if(s.youtube_id&&s.status==='live'){const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(s.youtube_id)+'?autoplay=1&mute=1&playsinline=1';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title='البث المباشر';v.append(f);}
+ if(s.youtube_id&&s.status==='live'){const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(s.youtube_id)+'?autoplay=1&mute=1&playsinline=1';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title='البث المباشر';v.append(f);const yl=document.createElement('a');yl.href='#';yl.textContent='▶ فتح البث في YouTube';yl.style.cssText='position:absolute;bottom:6px;inset-inline-end:8px;background:#000a;color:#fff;font-size:12px;padding:3px 8px;border-radius:8px;text-decoration:none';yl.onclick=e=>{e.preventDefault();openExt('https://www.youtube.com/watch?v='+encodeURIComponent(s.youtube_id))};v.append(yl);}
  else v.textContent=s.status==='ended'?'انتهى هذا البث':'لم يبدأ البث بعد';
  $('#chat').innerHTML='';
  const {data:msgs}=await sb.from('messages').select('user_name,body').eq('show_id',id).order('created_at',{ascending:false}).limit(30);
@@ -319,7 +321,7 @@ $('#orders').addEventListener('click',async e=>{
  const b=e.target.closest('[data-pay]');if(!b)return;b.disabled=true;b.textContent='جارٍ فتح صفحة الدفع…';
  const {data,error}=await sb.functions.invoke('checkout',{body:{order_id:+b.dataset.pay}});
  if(error||!data||!data.url){b.disabled=false;b.textContent='حاول مرة أخرى';return;}
- location.href=data.url;
+ openExt(data.url);b.disabled=false;b.textContent='ادفع الآن';
 });
 
 /* ---------- Login ---------- */
